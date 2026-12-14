@@ -2,7 +2,7 @@
 
 [![Lean build](https://github.com/VjekoKovac/lean-commutators/actions/workflows/lean.yml/badge.svg)](https://github.com/VjekoKovac/lean-commutators/actions/workflows/lean.yml)
 
-Lean 4 formalization by ChatGPT-6.3 Astra orchestrated by Vjekoslav Kovač on 14 December 2026.
+Lean 4 formalization performed by GPT-6 agents working in Codex on 14 December 2026.
 
 For every infinite-dimensional complex Hilbert space $H$ and every real
 $0<\varepsilon\le 1/2$, there are bounded complex-linear operators
