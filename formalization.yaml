@@ -8,12 +8,8 @@ project:
     infinite-dimensional complex Hilbert space H and every real 0 < ε ≤ 1/2,
     there are bounded complex-linear operators D,X on H satisfying
     ‖DX − XD − I‖ ≤ ε and ‖D‖ ‖X‖ ≤ C log(1/ε).
-    In particular, m_H(ε) ≤ C log(1/ε), where
-    m_H(ε) = inf_{‖A − I‖ ≤ ε} inf_{DX − XD = A} ‖D‖ ‖X‖.
-    All norms are operator norms, I is the identity on H, the logarithm is
-    natural and an empty infimum is +∞. The result holds without separability.
-    This is the upper estimate in Theorem 1 of Vjekoslav Kovač's
-    Commutators close to the identity.
+    All norms are operator norms, I is the identity on H, and the logarithm is
+    natural.
   authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
@@ -32,9 +28,7 @@ sources:
     location: "Manuscript of 14 December 2026, Theorem 1 (upper bound), Sections 1–4"
     relationship: "formalizes"
     note: >-
-      The source is the author's manuscript commutators.tex, SHA-256
-      dd3b01b07b81bcec9795850a8a6147606fb9377588ed390dd47af11aa16a4744.
-      The proof specializes the construction to translation by the identity.
+      The proof was obtained autonomously by ChatGPT-6.3 Astra.
   - title: "Commutators close to the identity"
     authors: ["Terence Tao"]
     type: "paper"
