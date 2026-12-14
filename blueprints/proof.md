@@ -152,7 +152,7 @@ absorption. In a fresh two-summand decomposition,
 [`fixed`](../Commutators/Fixed.lean) solves
 
 ```math
-Z-I=\operatorname{diag}(P\varphi(Z),-Q\varphi(Z)).
+Z-I=\mathrm{diag}(P\varphi(Z),-Q\varphi(Z)).
 ```
 
 The right side is Lipschitz with constant at most $1/4$ by contractivity of
@@ -160,10 +160,10 @@ the star algebra homomorphism $\varphi$ and the two norm bounds $1/8$.
 The solution satisfies $\lVert Z\rVert\le2$. Put $Y=\varphi(Z)$.
 
 The block calculation in [`trade`](../Commutators/Trade.lean) starts with
-$V=\operatorname{diag}(Z-I,-Z)$. Interchanging its outer summands conjugates
+$V=\mathrm{diag}(Z-I,-Z)$. Interchanging its outer summands conjugates
 $V$ to $-V-I$. Split the first summand by the fixed point equation.
-Conjugation by $\operatorname{diag}(S^{-1},U^{-1},I)$ gives
-$\operatorname{diag}(AY,-(B-E)Y,-Z)$. The involution
+Conjugation by $\mathrm{diag}(S^{-1},U^{-1},I)$ gives
+$\mathrm{diag}(AY,-(B-E)Y,-Z)$. The involution
 
 ```math
 J_0 =
@@ -176,11 +176,11 @@ I & 0 & 0 \\[2pt]
 
 exchanges the third copy with the distinguished part of the second.
 Indeed $qp=I$, $Bp=p$, $qB=q$, $Yp=pZ$ and $qY=Zq$. Conjugation by $J_0$
-gives $A_0=\operatorname{diag}(AY,-BY,0)$. Transporting the outer swap
+gives $A_0=\mathrm{diag}(AY,-BY,0)$. Transporting the outer swap
 along these conjugations makes $A_0$ similar to $-A_0-I$. Finally swap
-the first two of the three blocks to obtain $B_0=\operatorname{diag}(BY,-AY,0)-I$.
+the first two of the three blocks to obtain $B_0=\mathrm{diag}(BY,-AY,0)-I$.
 
-The error $A_0-B_0-I$ is $\operatorname{diag}((A-B)Y,(A-B)Y,0)$.
+The error $A_0-B_0-I$ is $\mathrm{diag}((A-B)Y,(A-B)Y,0)$.
 [`Trade.endpoint_norms` and `Trade.sim_norms`](../Commutators/TradeBounds.lean) use $\lVert J_0\rVert\le5M^2$
 and give $1000M^6\le L^n$ as a bound for the similarity and its inverse.
 Thus [`endpoints`](../Commutators/Endpoints.lean) gives an invertible $F$ with
