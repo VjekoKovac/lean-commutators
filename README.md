@@ -2,8 +2,7 @@
 
 [![Lean build](https://github.com/VjekoKovac/lean-commutators/actions/workflows/lean.yml/badge.svg)](https://github.com/VjekoKovac/lean-commutators/actions/workflows/lean.yml)
 
-Lean 4 formalization by **Vjekoslav Kovač** of the upper bound in
-Theorem 1 of *Commutators close to the identity* (14 December 2026).
+Lean 4 formalization by ChatGPT-6.3 Astra orchestrated by Vjekoslav Kovač on 14 December 2026.
 
 For every infinite-dimensional complex Hilbert space $H$ and every real
 $0<\varepsilon\le 1/2$, there are bounded complex-linear operators
@@ -16,19 +15,7 @@ $$
 $$
 
 One absolute $C>0$ works for all $H$ and $\varepsilon$. All norms are
-operator norms and the logarithm is natural. In particular,
-
-$$
-m_H(\varepsilon)
-=\inf_{\|A-I\|\le\varepsilon}\ \inf_{DX-XD=A}\|D\|\,\|X\|
-\le C\log(1/\varepsilon),
-$$
-
-with the empty infimum equal to $+\infty$. No separability assumption is
-needed. The lower bound and the prescribed-commutator theorem are outside
-the scope of this project.
-
-## Read the proof
+operator norms and the logarithm is natural. 
 
 | Declaration | Result |
 | --- | --- |
@@ -45,19 +32,8 @@ Weighted Hilbert norms then spread a change of coordinates over a cyclic
 shift. These steps specialize the argument in Sections 2–4 to the first
 theorem.
 
-## Reproduce the checks
-
 Use the release in [lean-toolchain](lean-toolchain) and the committed
-[lake-manifest.json](lake-manifest.json). From the repository root on Linux
-with Elan, Git, Bash and a working Bubblewrap installation, run
-
-```bash
-export LEAN_NUM_THREADS=2
-bash scripts/fetch_cache.sh
-lake build
-lake env lean Axioms.lean
-bash scripts/compare.sh
-```
+[lake-manifest.json](lake-manifest.json). 
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. It has two
 deliberate reference proof holes. [Solution.lean](Solution.lean) and
@@ -70,18 +46,6 @@ commands, outputs, local sandbox limitation and scope of each check.
 The [Lean build workflow](.github/workflows/lean.yml) runs on pushes,
 pull requests and manual dispatch. It records the checked commit and
 uploads its own logs.
-
-## Palomar
-
-The root [comparator.json](comparator.json) selects both theorems.
-[formalization.yaml](formalization.yaml) gives their statements,
-authorship and provenance. The optional
-[Palomar mechanical preflight](.github/workflows/palomar.yml) can be
-launched manually for a public revision. It calls a pinned verification
-workflow and does not create a registry submission. See the
-[submission notes](automation/palomar.md).
-
-## Attribution
 
 AI agents generated the Lean development and conducted separate AI
 reviews. [Provenance](automation/provenance.md) records their roles and
