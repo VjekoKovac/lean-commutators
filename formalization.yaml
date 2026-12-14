@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Commutators close to the identity — the logarithmic upper bound"
+  description: >-
+    There is an absolute real constant C > 0 such that, for every
+    infinite-dimensional complex Hilbert space H and every real 0 < ε ≤ 1/2,
+    there are bounded complex-linear operators D,X on H satisfying
+    ‖DX − XD − I‖ ≤ ε and ‖D‖ ‖X‖ ≤ C log(1/ε).
+    In particular, m_H(ε) ≤ C log(1/ε), where
+    m_H(ε) = inf_{‖A − I‖ ≤ ε} inf_{DX − XD = A} ‖D‖ ‖X‖.
+    All norms are operator norms, I is the identity on H, the logarithm is
+    natural and an empty infimum is +∞. The result holds without separability.
+    This is the upper estimate in Theorem 1 of Vjekoslav Kovač's
+    Commutators close to the identity.
+  authors: ["Vjekoslav Kovač"]
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.FA", "math.OA"]
+  msc2020: ["47B47", "47A30"]
+
+sources:
+  - title: "Commutators close to the identity"
+    authors: ["Vjekoslav Kovač"]
+    type: "paper"
+    location: "Manuscript of 14 December 2026, Theorem 1 (upper bound), Sections 1–4"
+    relationship: "formalizes"
+    note: >-
+      The source is the author's manuscript commutators.tex, SHA-256
+      dd3b01b07b81bcec9795850a8a6147606fb9377588ed390dd47af11aa16a4744.
+      The proof specializes the construction to translation by the identity.
+  - title: "Commutators close to the identity"
+    authors: ["Terence Tao"]
+    type: "paper"
+    id: "https://doi.org/10.7900/jot.2018may28.2206"
+    relationship: "background"
+    location: "J. Operator Theory 82 (2019), 369–382"
+  - title: "On models for linear operators"
+    authors: ["Gian-Carlo Rota"]
+    type: "paper"
+    id: "https://doi.org/10.1002/cpa.3160130309"
+    relationship: "background"
+    note: "The nilpotent similarity estimate is proved directly in Lean."
+
+related_formalizations:
+  - id: "https://github.com/Jac0xb/c85a-norm-bound-lean/tree/7c12274da164abad86083eacdfd0a8f87063189d"
+    relationship: "adapts"
+    note: >-
+      Commutators/Cuntz.lean adapts Jacob's Apache-2.0 definitions and
+      Hilbert basis construction. See NOTICE for the original files.
+      The logarithmic estimate does not invoke the earlier quantitative bound.
+
+status:
+  scope: >-
+    Two unconditional results, the upper estimate of Theorem 1 and its
+    witness form. The lower estimate and Theorem 2 are outside this scope.
+    Only the two independent Comparator targets in Challenge.lean have
+    deliberate placeholders. The solution has none.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Commutators.witness_bound"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Commutators.upper_bound"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0, Mathlib v4.35.0, Lake Comparator"
+  notes: >-
+    AI agents drafted the Lean specification and proofs from the manuscript,
+    checked them with Lean, and carried out separate reviews. Arithmetic
+    uses proof-producing Lean tactics. See automation/provenance.md.
+
+fidelity:
+  divergences: >-
+    The upper estimate retains every hypothesis and quantifier. The proof
+    uses amplified finite recurrences for the companion pair, one
+    contractive fixed point in place of the countable absorption argument,
+    and weighted Hilbert norms for interpolation. The extra rank-one
+    translation used for Theorem 2 is unnecessary here.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Separate AI reviewers checked the source statement, proof components,
+    final assembly and clarity. Their reports in reviews/ identify scope and
+    overlap with implementation. No human review or registry endorsement
+    is claimed. Local verification records are in verification/.
+
+alignment:
+  namespace: "Commutators"
+  statements:
+    - source: "Theorem 1, right-hand inequality"
+      lean: "Commutators.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 4, witnesses in the proof of Theorem 1"
+      lean: "Commutators.witness_bound"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Jacob (@Jac0xb) for the reused Lean code, and the Lean and Mathlib communities."

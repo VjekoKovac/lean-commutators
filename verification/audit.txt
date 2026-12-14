@@ -1,0 +1,4 @@
+Scanned 24 project files in the proof for trust-sensitive tokens.
+Challenge imports only Mathlib and has two reference proof holes.
+Checked 32 reported dependencies, including both Comparator targets.
+No axiom outside propext, Classical.choice and Quot.sound appeared.

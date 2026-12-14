@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+bubblewrap 0.12.0
+8b7507c7cbd3947d7dfd06524b70638003749e80b2fb61210cf39d67109e702e  Challenge.lean
+18a37502a351fd5c81dcdd4e0afddb3150f0d15562677d1760f68af2e4f3a696  Solution.lean
+b30585de5eb5727e5836b7b1c7d02f06032f5c43d06669745728ee33d78457cd  comparator.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+101e7b834468d0615d916049486b46eb37d43c2d971ec726a3ef44dda6fd1741  lake-manifest.json
+bwrap: Can't create file /root: Read-only file system
+error: Child exited with 1
+Resolving dependencies
+exit code 1

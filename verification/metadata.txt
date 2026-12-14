@@ -1,0 +1,18 @@
++ python3 scripts/check_metadata.py ../cmphelper/submission
+PalomarRegistry/PalomarSubmission @ e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+Python 3.12.16, PyYAML 6.0.3
+Supported Lean release v4.35.0
+Git revisions matching the manifest 9
+Mathlib toolchain check [{'revision': '56a005855ea17e0b0958f73ec801ae140b0a1679', 'toolchain': 'leanprover/lean4:v4.35.0'}]
+Comparator config {'challenge_module': 'Challenge', 'solution_module': 'Solution', 'theorem_names': ['Commutators.witness_bound', 'Commutators.upper_bound'], 'permitted_axioms': ['propext', 'Classical.choice', 'Quot.sound']}
+Challenge unshadowed, 1942 bytes, 49 lines, SHA256 8b7507c7cbd3947d7dfd06524b70638003749e80b2fb61210cf39d67109e702e
+Solution unshadowed, 3166 bytes, 74 lines, SHA256 18a37502a351fd5c81dcdd4e0afddb3150f0d15562677d1760f68af2e4f3a696
+Source headers and line limits {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 26}
+Licence file structure LICENSE
+Metadata SHA256 258261a9ea0b0e03eb237bd54155f0c821494f3ed14e35a285044b304bccbf34
+Metadata fields and taxonomies accepted by load_formalization_metadata
+Declared version v0.4
+Declared licence Apache-2.0
+Formalization authors ['Vjekoslav Kovač']
+Source category source-based
+These checks omit licence detection, registry preparation, rendering and verification.

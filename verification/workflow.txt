@@ -1,0 +1,21 @@
++ actionlint --version
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for linux/amd64
++ actionlint .github/workflows/lean.yml .github/workflows/palomar.yml
++ bash -n scripts/compare.sh
++ bash -n scripts/fetch_cache.sh
++ sha256sum .github/workflows/lean.yml .github/workflows/palomar.yml scripts/compare.sh scripts/fetch_cache.sh
+cd1b1b190c14cf845dc56edba3d4f53842d8787a9a73034d24428df820123629  .github/workflows/lean.yml
+f0969736bc2c43cba5a0a227c76878da54f7dd35eb6f599b6fe1db671977f601  .github/workflows/palomar.yml
+8f8fa3ade135c8e2cdb12cfee4b03e6652bde7d293035eb7d2998be366cbd4d4  scripts/compare.sh
+f7796e2ac857610f1aa38c29b8260c97f051f48815e12f8ced16ae9444c130e2  scripts/fetch_cache.sh
++ bash scripts/fetch_cache.sh
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 3115 file(s)
++ python3 -
+Lean build triggers {'push': '', 'pull_request': '', 'workflow_dispatch': ''}
+Palomar preflight is manual. Workflow and pipeline pins match.
+Local workflow checks passed. GitHub Actions was not run here.

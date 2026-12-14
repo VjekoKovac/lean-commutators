@@ -1,0 +1,78 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, print axioms and compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Record revision
+        run: |
+          mkdir -p verification-output
+          git rev-parse HEAD | tee verification-output/commit.txt
+
+      - name: Install Lean
+        uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      - name: Fetch Mathlib imports
+        run: bash scripts/fetch_cache.sh
+
+      - name: Build project
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee verification-output/versions.txt
+          lake --version | tee -a verification-output/versions.txt
+          lake build 2>&1 | tee verification-output/build.log
+
+      - name: Inspect axiom dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake env lean Axioms.lean 2>&1 | tee verification-output/axioms.log
+
+      - name: Install Bubblewrap with Palomar's pinned setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config
+          sudo mkdir -p /run/user
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o install_bwrap.sh \
+            https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/e54accd4d2753bddebc7a485cad6f6ca73ec6df5/scripts/install_bwrap.sh
+          echo "0fd9867a3d00901d4e6967e206b563a63db90e8cd16576eaa974a78043921d49  install_bwrap.sh" | sha256sum --check
+          bash install_bwrap.sh "$RUNNER_TEMP/bwrap-bin"
+          echo "$RUNNER_TEMP/bwrap-bin" >> "$GITHUB_PATH"
+
+      - name: Run Lean Comparator
+        shell: bash
+        run: |
+          set -euxo pipefail
+          bash scripts/compare.sh 2>&1 | tee verification-output/comparator.log
+
+      - name: Save verification logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: verification-output/
+          if-no-files-found: warn

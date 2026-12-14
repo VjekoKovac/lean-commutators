@@ -1,0 +1,43 @@
+Commutators.witness_bound.{u} :
+  ∃ C,
+    0 < C ∧
+      ∀ (H : Type u) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H],
+        ¬Module.Finite ℂ H →
+          ∀ (ε : ℝ), 0 < ε → ε ≤ 1 / 2 → ∃ D X, ‖D * X - X * D - 1‖ ≤ ε ∧ ‖D‖ * ‖X‖ ≤ C * Real.log (1 / ε)
+'Commutators.witness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Commutators.upper_bound.{u} :
+  ∃ C,
+    0 < C ∧
+      ∀ (H : Type u) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H],
+        ¬Module.Finite ℂ H → ∀ (ε : ℝ), 0 < ε → ε ≤ 1 / 2 → Commutators.m H ε ≤ ENNReal.ofReal (C * Real.log (1 / ε))
+'Commutators.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.exists_cuntzFamily_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.exists_cuntzPair_of_not_module_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.exists_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.rec_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.rec_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.left_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Model.equivariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.exists_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.rota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.deflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Trade.endpoint_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.Trade.sim_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.from_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.explicit_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.upperConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutators.m_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+Commutators close to the identity
+Formalization author: Vjekoslav Kovač
+
+Commutators/Cuntz.lean contains modified material from Jacob (@Jac0xb),
+c85a-norm-bound-lean, licensed under the Apache License, Version 2.0.
+https://github.com/Jac0xb/c85a-norm-bound-lean/tree/7c12274da164abad86083eacdfd0a8f87063189d
+
+Original files: C85a/Basic.lean, C85a/MatrixCollapse.lean and
+C85a/HilbertCuntz.lean. The adapted file changes the namespace, generalizes
+the basis embeddings and derives the two-element case from a finite family.
+See LICENSE for the Apache License and automation/provenance.md for details.

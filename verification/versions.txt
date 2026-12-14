@@ -1,0 +1,15 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
++ elan --version
+elan 4.5.0 (36ddaff58 2026-11-30)
++ bwrap --version
+bubblewrap 0.12.0
++ git --version
+git version 2.56.1
++ git -C .lake/packages/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
++ sha256sum lean-toolchain lake-manifest.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+101e7b834468d0615d916049486b46eb37d43c2d971ec726a3ef44dda6fd1741  lake-manifest.json

@@ -1,0 +1,8 @@
+/.lake/
+/verification-output/
+*.olean
+*.olean.*
+*.ilean
+*.ndjson
+__pycache__/
+.DS_Store
